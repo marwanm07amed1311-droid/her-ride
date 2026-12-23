@@ -1,0 +1,29 @@
+# One-click deploy for Render (https://render.com).
+#
+# What to pick on Render:
+#   New -> Blueprint -> pick this GitHub repo -> Apply.
+#   Render reads this file, so nothing else has to be filled in by hand.
+#
+# The free plan works, but its disk is temporary: accounts and rides reset
+# whenever the service restarts or redeploys. To keep the data, switch the plan
+# to starter and uncomment the disk block below (the app then writes to
+# /var/data/her-ride.db through DATA_DIR).
+services:
+  - type: web
+    name: her-ride
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm run start:prod
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: 22.13.1
+      - key: DATA_DIR
+        value: /var/data
+      - key: NODE_ENV
+        value: production
+    # disk:
+    #   name: data
+    #   mountPath: /var/data
+    #   sizeGB: 1
