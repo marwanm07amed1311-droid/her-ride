@@ -12,7 +12,8 @@ import path from 'node:path';
 
 // Where the database lives. On a host, set DATA_DIR to a mounted disk so the
 // data survives restarts; locally it defaults to ./data.
-const DATA_DIR = process.env.DATA_DIR || path.join(process.cwd(), 'data');
+const DATA_DIR =
+  process.env.DATA_DIR || (process.env.VERCEL ? '/tmp/her-ride-data' : path.join(process.cwd(), 'data'));
 const DB_PATH = process.env.HER_RIDE_DB || path.join(DATA_DIR, 'her-ride.db');
 mkdirSync(path.dirname(DB_PATH), { recursive: true });
 

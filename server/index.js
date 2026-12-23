@@ -412,11 +412,15 @@ function lanAddresses() {
 // Bind on every interface so a phone on the same Wi-Fi can reach it.
 const HOST = process.env.HOST || '0.0.0.0';
 
-app.listen(PORT, HOST, () => {
-  console.log(`\n  Her Ride is running on port ${PORT}`);
-  console.log(`  This machine:   http://localhost:${PORT}`);
-  for (const ip of lanAddresses()) {
-    console.log(`  Phone (Wi-Fi):  http://${ip}:${PORT}`);
-  }
-  console.log('');
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, HOST, () => {
+    console.log(`\n  Her Ride is running on port ${PORT}`);
+    console.log(`  This machine:   http://localhost:${PORT}`);
+    for (const ip of lanAddresses()) {
+      console.log(`  Phone (Wi-Fi):  http://${ip}:${PORT}`);
+    }
+    console.log('');
+  });
+}
+
+export default app;
