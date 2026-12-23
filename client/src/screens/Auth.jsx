@@ -62,11 +62,7 @@ export default function Auth({ onAuthed }) {
       <div className="auth-wrap">
         <aside className="auth-hero">
           <div className="auth-brand">
-            <Logo size={44} />
-            <div>
-              <strong>HER</strong>
-              <strong>RIDE</strong>
-            </div>
+            <img className="brand-lockup" src="/brand-lockup.png" alt="Her Ride" />
           </div>
           <span className="eyebrow">
             <span className="dot" />

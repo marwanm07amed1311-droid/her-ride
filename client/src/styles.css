@@ -82,7 +82,25 @@ button {
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
+}
+
+.brand-lockup {
+  height: 26px;
+  width: auto;
+  display: block;
+}
+
+.auth-brand .brand-lockup {
+  height: 46px;
+}
+
+.brand-sub {
+  font-size: 9.5px;
+  color: var(--soft);
+  letter-spacing: 0.05em;
+  line-height: 1.15;
+  white-space: nowrap;
 }
 
 .brand-text {

@@ -67,8 +67,7 @@ export default function App() {
     return (
       <div className="app booting">
         <div className="boot-mark">
-          <Logo size={56} />
-          <span>HER RIDE</span>
+          <img className="brand-lockup" src="/brand-lockup.png" alt="Her Ride" style={{ height: 34 }} />
         </div>
       </div>
     );
@@ -80,11 +79,8 @@ export default function App() {
     <div className="app">
       <header className="topbar">
         <div className="brand">
-          <Logo size={38} />
-          <div className="brand-text">
-            <strong>HER RIDE</strong>
-            <span>Rides for women</span>
-          </div>
+          <img className="brand-lockup" src="/brand-lockup.png" alt="Her Ride" />
+          <span className="brand-sub">Rides for women</span>
         </div>
         <div className="topbar-right">
           <span className="badge-demo">Demo</span>
